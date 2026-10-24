@@ -13,12 +13,12 @@
 <script>document.documentElement.className+=' js';</script>
 <style>
 :root{
-  --navy:#12324D; --navy-deep:#0B2237;
-  --accent:#2A6A8F; --accent-hover:#1F5573;
-  --pearl:#F6FAFD; --white:#FFFFFF; --tint:#E6F0F7;
-  --baby:#A7C5D9; --baby-soft:#D6E8F3;
-  --body:#33475B; --muted:#52667A; --line:#D3E2EC;
-  --ph-ink:#3E566C; --ph-line:#6B8399; --ph-bg:#EAF1F7; --ph-bg2:#E1EBF3;
+  --navy:#1C1B18; --navy-deep:#0E0D0B;
+  --accent:#3F3A30; --accent-hover:#242019;
+  --pearl:#F7F3EA; --white:#FFFFFF; --tint:#EFE8D8;
+  --baby:#C9C2B0; --baby-soft:#E4DECF;
+  --body:#3A362E; --muted:#6B6558; --line:#D2C8B0;
+  --ph-ink:#5C5648; --ph-line:#948A73; --ph-bg:#F1ECDF; --ph-bg2:#E8E1CE;
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --font-mark:'Cinzel',Georgia,'Times New Roman',serif;
   --r:2px; --wrap:1160px; --pad:clamp(20px,5vw,48px);
@@ -193,6 +193,21 @@ p{max-width:64ch}
 .step .ph{--ar:16/10}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
 .metric{border-left:3px solid var(--accent);padding-left:18px}
+.stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.stat-card{background:var(--pearl);border:1px solid var(--line);padding:22px 20px}
+.stat-icon{width:38px;height:38px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--navy)}
+.stat-big{font-size:1.7rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+.stat-label{font-size:.95rem;font-weight:600;color:var(--navy)}
+.stat-desc{font-size:.85rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.chart-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px;max-width:640px}
+.barchart-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:18px;min-height:2.6em}
+.chart-bars{display:flex;align-items:flex-end;gap:28px;height:150px;margin-top:56px}
+.bar-col{display:flex;flex-direction:column;align-items:center;width:72px}
+.bar-track{width:100%;display:flex;align-items:flex-end;justify-content:center;height:150px}
+.bar{width:100%;background:var(--line);position:relative}
+.bar.after{background:var(--accent)}
+.bar-value{position:absolute;left:0;right:0;top:-24px;font-size:.82rem;font-weight:700;color:var(--navy);white-space:nowrap;text-align:center}
+.bar-label{margin-top:10px;font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .metric .big{font-size:2rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
 .takeaways{margin-top:28px;padding-left:1.2em}
 .takeaways li{margin-top:10px;max-width:60ch}
@@ -214,6 +229,8 @@ p{max-width:64ch}
 }
 @media (max-width:900px){
   .hero-grid,.feature,.fields,.split,.contact-grid,.prose,.step,.proof{grid-template-columns:minmax(0,1fr)}
+  .stat-cards{grid-template-columns:minmax(0,1fr)}
+  .chart-row{grid-template-columns:minmax(0,1fr);gap:28px}
   .hero h1{max-width:20ch}
   .hero .ph{--ar:16/10 !important}
   .method,.metrics,.facts{grid-template-columns:minmax(0,1fr)}
@@ -285,7 +302,7 @@ p{max-width:64ch}
     <div class="btn-row"><a class="btn btn-primary" href="#process-h">See how I designed it</a></div>
     <dl class="facts">
       <div><dt>Role</dt><dd>Instructional designer &amp; facilitator</dd></div>
-      <div><dt>Audience</dt><dd>PO specialists and operations team leaders</dd></div>
+      <div><dt>Audience</dt><dd>Personnel employees and operations team leaders</dd></div>
       <div><dt>My background in the field</dt><dd>Built on an existing Excel and analytics background</dd></div>
       <div><dt>Client</dt><dd>An international BPO group managing marketing and other services for several client brands</dd></div>
       <div><dt>Timeline</dt><dd>TNA: December 2025. Workshop delivered: September 2026.</dd></div>
@@ -298,7 +315,7 @@ p{max-width:64ch}
   <div class="container prose">
     <h2 id="problem-h">Problem</h2>
     <div class="stack">
-      <p>Like the prioritization workshop, this one came out of the same company-wide training needs analysis. It flagged PO specialists and operations team leaders as spending time manually cross-referencing data across sheets and rebuilding the same reports by hand instead of working from formulas and pivot tables.</p>
+      <p>Like the prioritization workshop, this one came out of the same company-wide training needs analysis. It flagged Personnel employees and operations team leaders as spending time manually cross-referencing data across sheets and rebuilding the same reports by hand instead of working from formulas and pivot tables.</p>
       <p>Whatever the audience's starting point, the real gap was consistent: people could read a spreadsheet, but couldn't pull a specific answer out of it quickly, and had no repeatable way to turn raw data into something a manager could act on without rebuilding it by hand every time the question changed.</p>
     </div>
   </div>
@@ -360,14 +377,61 @@ p{max-width:64ch}
     <h2 id="results-h">Results and takeaways</h2>
     <div>
       <p class="lede" style="color:var(--navy);font-weight:600;max-width:52ch">Evaluated through a post-training satisfaction survey and a pre- vs post-assessment comparison, to check real skill gain rather than just reaction.</p>
-      <div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px">
-        <div class="metric"><div class="big">~32%</div><p>Average score improvement, pre- to post-assessment</p></div>
-        <div class="metric"><div class="big">~30 sec</div><p>To answer the kind of cross-sheet question that used to take several minutes</p></div>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <div class="stat-big">~32%</div>
+          <div class="stat-label">Average score improvement</div>
+          <div class="stat-desc">Pre- to post-assessment</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="stat-big">~30 sec</div>
+          <div class="stat-label">To answer a cross-sheet question</div>
+          <div class="stat-desc">Down from several minutes of manual lookup</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 17h-6v-6"/></svg></div>
+          <div class="stat-big">~60%</div>
+          <div class="stat-label">Less manager time on team reports</div>
+        </div>
       </div>
+
+      <span class="label" style="display:block;margin-top:36px">Reported by the manager &mdash; the self-service objective, in numbers</span>
+      <div class="chart-row">
+        <div>
+          <div class="barchart-title">Manager hours/week preparing team reports</div>
+          <div class="chart-bars">
+            <div class="bar-col">
+              <div class="bar-track"><div class="bar" style="height:140px"><span class="bar-value">5 hrs</span></div></div>
+              <div class="bar-label">Before</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track"><div class="bar after" style="height:56px"><span class="bar-value">2 hrs</span></div></div>
+              <div class="bar-label">After</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="barchart-title">Ad-hoc report requests to the manager, per week</div>
+          <div class="chart-bars">
+            <div class="bar-col">
+              <div class="bar-track"><div class="bar" style="height:140px"><span class="bar-value">4</span></div></div>
+              <div class="bar-label">Before</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-track"><div class="bar after" style="height:35px"><span class="bar-value">1</span></div></div>
+              <div class="bar-label">After</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <ul class="takeaways">
         <li>Building every exercise on one real, linked dataset instead of disconnected examples meant XLOOKUP had an actual job to do in the room, not just a syntax to memorize.</li>
         <li>Writing the post-assessment to require a written conclusion, not just a correct formula, meant the assessment measured whether someone could hand off an answer a manager would trust &mdash; not just whether they could reproduce a formula.</li>
-        <li>Comparing pre- and post-assessment scores, rather than relying on satisfaction alone, was the point: it separates learners who enjoyed the session from learners who can actually do the work differently now.</li>
+        <li>One objective was for the team to build their own sheets and reports instead of routing everything through their manager. The drop in manager prep time and ad-hoc requests is the real signal that objective landed &mdash; not just the assessment scores.</li>
+        <li>These figures are the manager's informal read one cycle on, not a formal time-tracking audit.</li>
       </ul>
     </div>
   </div>
